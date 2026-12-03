@@ -20,7 +20,7 @@
 ## 二、当前任务登记区（每次开工前必须填写）
 
 * **当前负责里程碑 / 子任务**：`M0（执行中，本次代理交付）`
-* **计划范围**：`[x] 初始化 Go 模块与目录骨架  [x] plugin/config 配置加载 + .env.example + 单测  [x] docs/protocols/mapping/ 四表 v0.1  [x] deploy/broker EMQX+MinIO 部署件与 ACL 模板  [x] docs/runbooks 部署验收清单+厂商交接单  [ ] L3（192.168.3.237 执行 runbook）  [ ] git commit 门禁（由项目所有者执行）`
+* **计划范围**：`[x] 初始化 Go 模块与目录骨架  [x] plugin/config 配置加载 + .env.example + 单测  [x] docs/protocols/mapping/ 四表 v0.1  [x] deploy/broker EMQX+MinIO 部署件与 ACL 模板  [x] docs/runbooks 部署验收清单+厂商交接单  [ ] L3（192.168.3.237 执行 runbook）  [x] git commit 门禁（c057e1f，项目所有者委托代理执行）`
 * **涉及改动目录**：`cmd/adapter/、plugin/config/、docs/protocols/{raw,mapping}/、docs/{vendor,runbooks}/、deploy/broker/、tools/mockrobot/`
 * **目标验证层级**：`L0（本机 PASS） / L3（命令已备，待服务器执行）`
 
