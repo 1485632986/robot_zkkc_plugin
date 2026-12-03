@@ -1,6 +1,6 @@
 # STATUS.md — 项目实时状态、阻塞与三态账本
 
-> 最后更新：2026-12-03（文档入库策略调整：厂商专有协议文档与全文提取基线移出仓库）
+> 最后更新：2026-12-03（M0 交付：工程骨架 L0 通过、映射表 v0.1、Broker/MinIO 部署件与 runbooks；待服务器 L3）
 
 ---
 
@@ -9,8 +9,8 @@
 | 里程碑 | 状态 | 进度 | 说明 |
 | :--- | :--- | :--- | :--- |
 | 前期协议分析 | 已完成 | 100% | 已完成双端协议交叉核验、9+ 处缺陷定位与 45 条澄清清单（含 P0 17 条） |
-| **M0：骨架、映射基线与 Broker 方案** | **待启动** | 0% | 基准文档已就绪，下一步初始化 Go 工程、`docs/protocols/mapping/` 与 EMQX 部署件 |
-| M1：双端 MQTT 骨架与 Mock 仿真器 | 未开始 | 0% | 依赖 M0 |
+| **M0：骨架、映射基线与 Broker 方案** | **进行中** | 85% | 宪法/骨架/配置模块(L0 PASS)/映射表 v0.1/deploy 部署件/runbooks 已交付；余 L3（192.168.3.237 上执行 ACL 正反向验证）+ git commit 门禁 |
+| M1：双端 MQTT 骨架与 Mock 仿真器 | 未开始 | 0% | 依赖 M0 关单 |
 | M2：上行映射与 HTTP 媒体闭环 | 未开始 | 0% | 依赖 M1（可按 UNVERIFIED 策略先行开发） |
 | M3：下行控制、急停高优与任务管理 | 未开始 | 0% | 依赖 M1（可按 UNVERIFIED 策略先行开发） |
 | M4：实机转正与现场 L4 验收 | 阻塞中 | 0% | 等待厂商 P0 17 条答复、真机 `DevID` 与 111001 切换引导通道 |
@@ -19,10 +19,10 @@
 
 ## 二、当前任务登记区（每次开工前必须填写）
 
-* **当前负责里程碑 / 子任务**：`待登记（建议从 M0 启动）`
-* **计划范围**：`[ ] 初始化 Go 模块结构  [ ] 输出 docs/protocols/mapping/  [ ] 输出 EMQX+MinIO docker-compose 与 ACL 模板`
-* **涉及改动目录**：`cmd/、plugin/、deploy/broker/、docs/protocols/mapping/`
-* **目标验证层级**：`L0 / L3（Broker 启动与 ACL 校验）`
+* **当前负责里程碑 / 子任务**：`M0（执行中，本次代理交付）`
+* **计划范围**：`[x] 初始化 Go 模块与目录骨架  [x] plugin/config 配置加载 + .env.example + 单测  [x] docs/protocols/mapping/ 四表 v0.1  [x] deploy/broker EMQX+MinIO 部署件与 ACL 模板  [x] docs/runbooks 部署验收清单+厂商交接单  [ ] L3（192.168.3.237 执行 runbook）  [ ] git commit 门禁（由项目所有者执行）`
+* **涉及改动目录**：`cmd/adapter/、plugin/config/、docs/protocols/{raw,mapping}/、docs/{vendor,runbooks}/、deploy/broker/、tools/mockrobot/`
+* **目标验证层级**：`L0（本机 PASS） / L3（命令已备，待服务器执行）`
 
 ---
 
@@ -72,3 +72,6 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-03 | 基准文档初始化 | N/A | 创建 `agent.md`、`ROADMAP.md`、`STATUS.md` | PASS | 尚未产生 Go 代码，待 M0 开启 L0 |
 | 2026-12-03 | 文档入库策略调整 | N/A | 厂商 3 份协议原文 + 3 份全文提取 txt 从仓库及 git 历史移除（orphan 重写 + 强推），`.gitignore` 锁定，仅本地保留 | PASS | 远程已强推新基线；本地文件与备份完好 |
+| 2026-12-03 | M0·L0 | L0 | 便携 Go 1.23.4（.tools/go，阿里镜像）；`go vet ./...`=0 err、`go build ./...`=0 err、`go test ./plugin/config/...`=ok(6 用例) | PASS | cmd/adapter 与 plugin/config 无外部依赖 |
+| 2026-12-03 | M0·L0(-race) | L0 | `go test -race ./plugin/config/...` → `go: -race requires cgo`（Windows 无 gcc） | UNVERIFIED | 在 192.168.3.237（Linux）装 Go 后复跑，或本机装 mingw 后复跑 |
+| 2026-12-03 | M0·L3 预备 | L3 | docker-compose + acl.conf + 部署验收清单（含 ACL 正/反向 mosquitto 用例与 curl 引导命令）已备 | 待执行 | 本机无 Docker；在 192.168.3.237 按 runbook §1-§6 执行后回填结果 |

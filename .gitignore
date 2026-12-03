@@ -1,19 +1,24 @@
 # ===== 敏感数据红线：以下永不入库 =====
-# 本地凭据/密钥：真实凭据只放本机或环境变量，模板用 .env.example
+# 本地凭据/密钥：真实凭据只放本机或环境变量，模板见 .env.example
 .env
 .env.*
 *.pem
 *.key
 *password*.txt
 
+# ===== 厂商专有协议文档与全文提取基线（仅本地保留，不入库）=====
+docs/protocols/raw/
+
+# ===== 本地工具链（便携版 Go 等）=====
+.tools/
+
 # ===== 依赖与运行产物 =====
-# 协议提取用 Python 依赖（可重装，不随库分发）
-pylibs/
 __pycache__/
 *.pyc
-# Go 编译产物
-plugin/bin/
-# 运行时数据（原始报文落盘、日志）
+pylibs/
+*.exe
+out/
+dist/
 data/
 *.log
 
@@ -21,12 +26,4 @@ data/
 .vscode/
 .idea/
 Thumbs.db
-# Office 打开时的临时锁文件
 ~$*
-
-# ===== 厂商专有协议文档与全文提取基线（仅本地保留，不入库）=====
-机器人通用协议（轮式）.pdf
-巡检平台第三方对接文档(1).pdf
-设备mqtt方式对接平台说明*.docx
-*_full.txt
-docx_content.txt

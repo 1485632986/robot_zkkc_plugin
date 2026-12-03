@@ -1,0 +1,48 @@
+# M0 部署件：EMQX 5.x（机器人/插件双端 Broker）+ MinIO（巡检媒体存储）
+# 执行位置：内网 Linux 服务器 192.168.3.237（docs/runbooks/部署验收清单.md）
+# 红线：所有 <占位符> 在部署机上经 .env / 环境变量注入，真实凭据不入库（.gitignore 已含 deploy/**/.env）
+
+name: zkkc-robot-broker
+
+services:
+  emqx:
+    image: emqx/emqx:5.8
+    container_name: emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"     # MQTT TCP：机器人 + 插件
+      - "8083:8083"     # MQTT over WebSocket：调试（MQTTX），仅内网
+      - "8883:8883"     # MQTT over TLS：二期启用（证书就绪后开放）
+      - "18083:18083"   # Dashboard：仅内网管理网段，禁止公网暴露
+    volumes:
+      - ./emqx-data:/opt/emqx/data
+      - ./emqx-log:/opt/emqx/log
+      - ./acl.conf:/opt/emqx/etc/zkkc-acl.conf:ro
+    environment:
+      # Dashboard 管理账号（首次登录后立即修改）
+      EMQX_DASHBOARD__DEFAULT_USERNAME: "<占位符>"
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: "<占位符>"
+    healthcheck:
+      test: ["CMD", "emqx", "ctl", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"     # S3 API（插件转存巡检文件）
+      - "9001:9001"     # Console：仅内网
+    environment:
+      MINIO_ROOT_USER: "<占位符>"
+      MINIO_ROOT_PASSWORD: "<占位符>"
+    volumes:
+      - ./minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 10s
+      retries: 5

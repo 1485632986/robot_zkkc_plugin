@@ -12,11 +12,12 @@
 
 ## 目录速览
 
-- `docs/` — 协议分析报告、厂商澄清清单/回执/勘误、POC 记录
-- `broker/` `deploy/` — MQTT 服务端部署（EMQX/mochi-mqtt）与服务器脚本
-- `plugin/` — Go 插件（robotside / platformside / translate / fileshim / state）
-- `tools/mockrobot/` — 模拟机器人报文回放器
-- `*_full.txt` / `docx_content.txt` — 三份协议原文的全文提取基线（检索用；**本地产物，不入库**）
+- `docs/protocols/raw/` — 3 份原始协议文档与全文提取基线（只读；**本地产物，不入库**）
+- `docs/protocols/mapping/` — 版本化映射表（telemetry/attributes/events/commands）
+- `docs/vendor/` `docs/runbooks/` — 厂商澄清清单/回执；部署验收清单与厂商交接单
+- `deploy/broker/` — EMQX 5.x + MinIO 部署件（docker-compose / ACL 模板）
+- `cmd/adapter/` — Go 插件入口；`plugin/{config,mqttbridge,mapper,media,task,contract}/` — 按职责分包
+- `tools/mockrobot/` — 轮式机器人仿真器（M1 交付，L3 回归与急停压测用）
 
 ## 敏感数据政策
 
